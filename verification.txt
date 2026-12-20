@@ -1,0 +1,11 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+def Upward.count : ℕ → ℕ :=
+fun n => {k ∈ Finset.Icc 1 n | ∃ p e, Nat.Prime p ∧ 0 < e ∧ p ^ e = n / k}.card
+Upward.A357604_upward (n : ℕ) :
+  (0 < n ∧
+      ∀ (i : ℕ),
+        0 < i → i < n → ↑(Upward.count (i + 1)) - ↑(Upward.count i) < ↑(Upward.count (n + 1)) - ↑(Upward.count n)) ↔
+    (∃ j, 0 < j ∧ n + 1 = 2 ^ j) ∧ ¬Nat.Prime n
+'Upward.A357604_upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Lean kernel replayed 134 declarations from A357604.olean.
+PASS: Upward.A357604_upward is a theorem. Axioms: #[propext, Quot.sound, Classical.choice]
