@@ -1,6 +1,6 @@
 # OEIS A357604의 증가폭이 기록을 세우는 위치
 
-[English](README.md) · [Lean 최종 정리](A357604.lean#L644) · [검증 기록](verification.txt)
+[English](README.md) · [日本語](README.ja.md) · **한국어** · [Lean 최종 정리](A357604.lean#L644) · [검증 기록](verification.txt) · [GitHub Actions](https://github.com/ritsu-works/a357604-lean/actions/workflows/verify.yml)
 
 [A357604](https://oeis.org/A357604)의 증가폭이 이전의 모든 증가폭보다 커지는 위치를 Lean 4로 증명했다. 기록을 세우는 위치는 정확히 [A135972](https://oeis.org/A135972)의 양의 항들이다.
 
@@ -33,6 +33,8 @@ Bash, Git, [elan](https://github.com/leanprover/elan)을 설치하고 저장소 
 ```bash
 bash check.sh
 ```
+
+GitHub Actions는 푸시와 풀 리퀘스트마다 새 Ubuntu 환경에서 `SHA256SUMS`에 기록된 파일을 대조한 뒤 `bash check.sh`를 실행한다.
 
 첫 실행에는 Lean 4.19.0과 Mathlib v4.19.0 및 의존성을 받을 인터넷 연결이 필요하다. 이미 같은 버전의 Lean과 컴파일된 Mathlib이 각각 `PATH`, `LEAN_PATH`에 설정된 환경에서는 `bash check.sh --env`로 실행한다.
 

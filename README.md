@@ -1,6 +1,6 @@
 # Strict rise records in OEIS A357604
 
-[한국어 설명](README.ko.md) · [Lean theorem](A357604.lean#L644) · [Verification log](verification.txt)
+**English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Lean theorem](A357604.lean#L644) · [Verification log](verification.txt) · [GitHub Actions](https://github.com/ritsu-works/a357604-lean/actions/workflows/verify.yml)
 
 At which indices does the increase in [A357604](https://oeis.org/A357604) exceed every earlier increase? This Lean 4 proof characterizes **all positive record positions** as the positive nonprime Mersenne numbers in [A135972](https://oeis.org/A135972).
 
@@ -39,6 +39,8 @@ Use Bash, Git and [elan](https://github.com/leanprover/elan). From the repositor
 ```bash
 bash check.sh
 ```
+
+On each push or pull request, GitHub Actions checks the files listed in `SHA256SUMS` and runs `bash check.sh` on a fresh Ubuntu runner.
 
 The first run needs network access for Lean 4.19.0, Mathlib v4.19.0 and its dependencies. If the matching Lean and compiled Mathlib are already configured on `PATH` and `LEAN_PATH`, run `bash check.sh --env`.
 
