@@ -11,7 +11,7 @@ Let $a(n)$ count the integers $1 \le k \le n$ for which $\lfloor n/k \rfloor$ is
 For every $n \ge 1$, [`Upward.A357604_upward`](A357604.lean#L644) proves
 
 $$
-\big(\forall i,\ 1\le i<n \implies \Delta(i)<\Delta(n)\big)
+\big(\forall i,\ 1\le i \lt n \implies \Delta(i) \lt \Delta(n)\big)
 \iff
 \big(\exists j\ge 1,\ n=2^j-1\big)\ \land\ n\text{ is not prime}.
 $$
@@ -27,7 +27,7 @@ The first index qualifies automatically. Ties do not set records. For example, t
 Write $J(N)=a(N)-a(N-1)$, so $\Delta(n)=J(n+1)$. The shift by one places the candidate maxima at powers of two.
 
 1. [`jump_eq`](A357604.lean#L69) rewrites the change as a sum over divisors of $N$. Only denominators dividing $N$ can change their quotient. A divisor contributes a gain if it is a prime power and a loss if its predecessor is a prime power.
-2. [`dyadic_max`](A357604.lean#L539) proves that $J(N) \le J(2^k)$ whenever $2^k \le N < 2^{k+1}$. Thus an interior point can tie the left endpoint but cannot set a strict record.
+2. [`dyadic_max`](A357604.lean#L539) proves that $J(N) \le J(2^k)$ whenever $2^k \le N \lt 2^{k+1}$. Thus an interior point can tie the left endpoint but cannot set a strict record.
 3. [`F_step`](A357604.lean#L456) proves that $J(2^j)-J(2^{j-1})$ is zero when $2^j-1$ is prime and one otherwise. This identifies precisely which left endpoints set records.
 
 The final theorem uses the [direct count](A357604.lean#L625). The proof covers every positive index and reads no sequence data.
